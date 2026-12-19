@@ -55,7 +55,7 @@ textarea{min-height:90px;resize:vertical}
     <textarea id="t" placeholder="اكتب نصاً أو الصق رابطاً..."></textarea>
     <div class="row"><button class="p" id="saveT">حفظ النص</button></div>
   </div>
-  <div class="drop" id="dz" tabindex="0">اسحب الملفات هنا أو اضغط للاختيار<br><small>حتى 8 ميجا للملف — ويمكنك لصق صورة بـ Ctrl+V</small></div>
+  <div class="drop" id="dz" tabindex="0">اسحب الملفات هنا أو اضغط للاختيار<br><small>حتى 25 ميجا للملف — ويمكنك لصق صورة بـ Ctrl+V</small></div>
   <input type="file" id="f" multiple hidden>
   <div id="ups"></div>
   <input type="text" id="q" placeholder="ابحث..." class="box" style="margin-bottom:12px">
@@ -80,7 +80,8 @@ import {getFirestore,collection,doc,setDoc,addDoc,getDocs,deleteDoc,onSnapshot,q
 
 const $=s=>document.querySelector(s);
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
-const CH=600*1024, MAX=8*1024*1024;
+
+const CH=600*1024, MAX=25*1024*1024;
 let uid=null,unsub=null,items=[];
 
 function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("s");setTimeout(()=>t.classList.remove("s"),2000)}
@@ -135,7 +136,7 @@ function thumbOf(file){return new Promise(r=>{
 async function upload(files){for(const f of files)await one(f)}
 async function one(file){
   const name=file.name||("لصق-"+Date.now()+".png");
-  if(file.size>MAX){toast(name+": أكبر من 8 ميجا");return}
+  if(file.size>MAX){toast(name+": أكبر من 25 ميجا");return}
   const row=document.createElement("div");row.className="box";
   row.innerHTML=`<b>${esc(name)}</b><div class="bar"><i></i></div>`;$("#ups").prepend(row);
   try{
